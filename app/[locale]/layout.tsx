@@ -33,6 +33,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     description: t("description"),
     applicationName: t("siteName"),
     formatDetection: { telephone: false },
+    // Google Search Console ownership check (HTML tag method).
+    verification: { google: "vjDiGvnlqmnsFMhxZDnGIiI62P7uthL1T5dWG1Ogla0" },
   };
 }
 
