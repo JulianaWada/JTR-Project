@@ -6,7 +6,7 @@ import { CourseArt } from "@/components/course-art";
 import { Pill } from "@/components/ui";
 import { lines, openCohorts } from "@/lib/catalog";
 import { getDb, schema } from "@/lib/db";
-import { env } from "@/lib/env";
+import { env, url } from "@/lib/env";
 import { localPrice, visitorCountry } from "@/lib/location";
 import { money } from "@/lib/money";
 import { formatDate, formatTime } from "@/lib/time";
@@ -33,7 +33,10 @@ async function load(slug: string) {
 export async function generateMetadata({ params }: PageProps<"/courses/[slug]">): Promise<Metadata> {
   const data = await load((await params).slug);
   if (data?.closed) return { title: data.closed.title, robots: { index: false } };
-  return data ? { title: data.course.title, description: data.course.tagline } : {};
+  // The canonical address drops extras like ?ref=, so Google treats each course as one page.
+  return data
+    ? { title: data.course.title, description: data.course.tagline, alternates: { canonical: url(`/courses/${data.course.slug}`) } }
+    : {};
 }
 
 export default async function CoursePage({ params }: PageProps<"/courses/[slug]">) {

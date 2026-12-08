@@ -5,8 +5,11 @@ import { currencyFor, visitorCountry } from "@/lib/location";
 import { BADGES, BADGE_ORDER } from "@/lib/badges";
 import { publishedCourses } from "@/lib/catalog";
 import { getDb } from "@/lib/db";
-import { env } from "@/lib/env";
+import { env, url } from "@/lib/env";
+import type { Metadata } from "next";
 
+// One canonical address for the home page, so links with extras (?ref=, ?currency=) count as the same page.
+export const metadata: Metadata = { alternates: { canonical: url("") } };
 export const dynamic = "force-dynamic";
 
 /** The home page text follows which kinds of course are on sale, so hiding the live course (or bringing it back) needs no copy change. */
