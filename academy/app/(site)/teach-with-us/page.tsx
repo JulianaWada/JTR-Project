@@ -1,11 +1,14 @@
 import { eq } from "drizzle-orm";
+import { url } from "@/lib/env";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { ApplyForm } from "./apply-form";
 
-export const metadata: Metadata = { title: "Teach with JTR", description: "Run your own courses on JTR Academy, with your own logo, materials, class room and AI tutor." };
+export const metadata: Metadata = { title: "Teach with JTR", description: "Run your own courses on JTR Academy, with your own logo, materials, class room and AI tutor.",
+  alternates: { canonical: url("/teach-with-us") },
+};
 export const dynamic = "force-dynamic";
 
 const perks = [

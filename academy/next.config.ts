@@ -24,7 +24,13 @@ const nextConfig: NextConfig = {
   },
   // Visiting the academy's own address without /academy would otherwise be a 404.
   async redirects() {
-    return [{ source: "/", destination: "/academy", basePath: false, permanent: false }];
+    return [
+      { source: "/", destination: "/academy", basePath: false, permanent: false },
+      // Search engines look for robots.txt and the sitemap at the root of the address, outside /academy.
+      // (Next.js can't rewrite outside basePath; Google follows a robots.txt redirect.)
+      { source: "/robots.txt", destination: "/academy/robots.txt", basePath: false, permanent: true },
+      { source: "/sitemap.xml", destination: "/academy/sitemap.xml", basePath: false, permanent: true },
+    ];
   },
   experimental: {
     // 2 MB: room for a teacher's logo and photo (both shrunk in the browser first).
