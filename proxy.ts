@@ -33,7 +33,18 @@ export default function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  return intl(request);
+  return permanentLocaleRedirect(intl(request));
+}
+
+/**
+ * next-intl sends addresses without a language (/, /about) to the English version with a temporary (307) redirect.
+ * We never pick the language from the browser (localeDetection is off), so that redirect never changes: make it
+ * permanent (308). With a temporary one, Google keeps https://www.jtechright.com/ as the main address and reports
+ * /en as "Duplicate, Google chose different canonical than user".
+ */
+function permanentLocaleRedirect(response: NextResponse) {
+  if (response.status !== 307 || !response.headers.get("location")) return response;
+  return new NextResponse(null, { status: 308, headers: response.headers });
 }
 
 export const config = {
